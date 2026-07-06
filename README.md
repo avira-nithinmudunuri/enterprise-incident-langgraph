@@ -37,8 +37,9 @@ START ──▶ triage ─────────▶ knowledge ─┐
 
 | File | Responsibility |
 |------|----------------|
-| `config.py` | Shared Gemini chat model + embeddings; loads `.env`; optional LangSmith |
+| `config.py` | Shared Gemini chat model + embeddings; loads `.env` |
 | `retrievers.py` | RAG retrievers (load → split → embed → store → retrieve) = long-term memory |
+| `mcp_server.py` | MCP server exposing incident search tools and raw data resources |
 | `state.py` | `IncidentState` TypedDict = short-term working memory shared across nodes |
 | `schemas.py` | Pydantic models for structured (validated) agent outputs |
 | `nodes.py` | The six agent node functions |
@@ -72,10 +73,44 @@ python main.py
 This embeds the data sources, runs all six agents, prints the report, and
 writes it to `report.md`.
 
-### Optional: LangSmith tracing
+## MCP server
 
-Set `LANGSMITH_TRACING=true` and a `LANGSMITH_API_KEY` in `.env` to see every
-node as a nested trace at [smith.langchain.com](https://smith.langchain.com).
+This project can also run as an MCP server so MCP-compatible clients can query
+the incident evidence directly as tools/resources.
+
+Start the server over stdio:
+
+```bash
+python mcp_server.py
+```
+
+Available MCP tools:
+
+- `search_incident_snapshot` — searches incident metadata, symptoms, impacted systems, and KPIs.
+- `search_application_logs` — searches log evidence for errors, timestamps, and failure chains.
+- `search_error_metrics` — searches metric threshold breaches and service-level signals.
+- `search_incident_evidence` — searches snapshot, logs, and metrics together.
+
+Available MCP resources:
+
+- `incident://snapshot`
+- `incident://logs`
+- `incident://metrics`
+
+Example MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "enterprise-incident-intelligence": {
+      "command": "C:\\Users\\nmvar\\OneDrive\\Desktop\\CREWAI\\enterprise-incident-langgraph\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\Users\\nmvar\\OneDrive\\Desktop\\CREWAI\\enterprise-incident-langgraph\\mcp_server.py"
+      ]
+    }
+  }
+}
+```
 
 ---
 

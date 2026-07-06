@@ -1,9 +1,11 @@
 langgraph
+langgraph-checkpoint-sqlite
 langchain
 langchain-google-genai
 langchain-community
 langchain-chroma
 google-generativeai
 chromadb
+mcp
 pydantic
 python-dotenv

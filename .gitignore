@@ -7,3 +7,5 @@ chroma_db/
 report.md
 report.html
 report.pdf
+checkpoints.sqlite
+*.sqlite

@@ -1,10 +1,12 @@
 from langchain_chroma import Chroma
 from langchain_community.document_loaders import CSVLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pathlib import Path
 
 from config import get_embeddings
 
-DATA_DIR = "data"
+PROJECT_DIR = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_DIR / "data"
 
 
 def _build_retriever(documents, collection_name: str, k: int = 4):
@@ -23,7 +25,7 @@ def _build_retriever(documents, collection_name: str, k: int = 4):
 def build_incident_retriever(k: int = 4):
     """Index the incident snapshot JSON (read as raw text — JSONLoader needs
     `jq`, which does not install cleanly on Windows)."""
-    docs = TextLoader(f"{DATA_DIR}/incident_snapshot.json", encoding="utf-8").load()
+    docs = TextLoader(str(DATA_DIR / "incident_snapshot.json"), encoding="utf-8").load()
     # Tiny file -> no splitting needed.
     return _build_retriever(docs, collection_name="incident_snapshot", k=k)
 
@@ -31,7 +33,7 @@ def build_incident_retriever(k: int = 4):
 def build_metrics_retriever(k: int = 4):
     """Index error_metrics.csv — CSVLoader yields one Document per row, so each
     metric event is already its own perfectly-sized chunk."""
-    docs = CSVLoader(file_path=f"{DATA_DIR}/error_metrics.csv").load()
+    docs = CSVLoader(file_path=str(DATA_DIR / "error_metrics.csv")).load()
     return _build_retriever(docs, collection_name="error_metrics", k=k)
 
 
@@ -42,7 +44,7 @@ def build_log_retriever(k: int = 4):
     breaking on line boundaries, so a stack trace / timestamped line is not
     cut in half mid-token.
     """
-    raw_docs = TextLoader(f"{DATA_DIR}/application_logs.txt", encoding="utf-8").load()
+    raw_docs = TextLoader(str(DATA_DIR / "application_logs.txt"), encoding="utf-8").load()
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=500,
         chunk_overlap=50,
