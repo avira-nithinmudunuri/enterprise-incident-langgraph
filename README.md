@@ -46,7 +46,23 @@ START ──▶ triage ─────────▶ knowledge ─┐
 | `graph.py` | Wires nodes + edges into a compiled LangGraph |
 | `main.py` | Entry point: warms retrievers, runs the graph, saves `report.md` |
 | `demo_inputs.py` | The demo incident scenario (Northwind Financial P1) |
-| `data/` | `incident_snapshot.json`, `application_logs.txt`, `error_metrics.csv` |
+| `data/` | `incident_snapshot.json`, `application_logs.txt`, `error_metrics.csv`, `social_posts.csv` |
+
+### Social sentiment assistant (add-on)
+
+A chatbot-style assistant that ingests social media data, analyzes sentiment,
+and answers grounded questions about it. It reuses the same Gemini config,
+LangGraph, and RAG patterns as the incident system.
+
+| File | Responsibility |
+|------|----------------|
+| `social_schemas.py` | Pydantic models for per-post sentiment + the summary rollup |
+| `social_ingest.py` | Deterministic CSV loading, validation, distribution counting, merging (unit-tested) |
+| `social_retrievers.py` | Builds an in-memory Chroma retriever over analyzed posts = searchable memory for Q&A |
+| `social_nodes.py` | `classify` / `summarize` nodes + grounded `answer_question` for the chatbot |
+| `social_graph.py` | LangGraph pipeline: `classify → summarize` |
+| `social_main.py` | CLI: `analyze <csv>` and `ask "<question>"` |
+| `tests/` | Offline tests for the deterministic ingestion/aggregation core |
 
 ---
 
@@ -72,6 +88,30 @@ python main.py
 
 This embeds the data sources, runs all six agents, prints the report, and
 writes it to `report.md`.
+
+### Social sentiment assistant
+
+Analyze a CSV of social posts, then chat about the results:
+
+```bash
+# 1. Analyze — classifies each post, summarizes, and writes output files
+python social_main.py analyze data/social_posts.csv
+
+# 2. Ask — grounded Q&A over the analyzed posts
+python social_main.py ask "What are customers most upset about?"
+python social_main.py ask "Should we be worried about churn?"
+```
+
+`analyze` writes `sentiment_results.json` (per-post results used by `ask`) and
+`sentiment_summary.md` (a human-readable distribution + rollup). The input CSV
+must contain at least `post_id` and `text` columns; `platform`, `author`,
+`timestamp`, `likes`, and `shares` are optional.
+
+Run the offline tests with:
+
+```bash
+python -m pytest tests/ -q
+```
 
 ## MCP server
 

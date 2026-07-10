@@ -9,3 +9,6 @@ report.html
 report.pdf
 checkpoints.sqlite
 *.sqlite
+sentiment_results.json
+sentiment_summary.md
+.pytest_cache/

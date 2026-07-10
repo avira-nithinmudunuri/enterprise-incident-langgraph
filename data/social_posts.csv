@@ -1,0 +1,25 @@
+post_id,platform,author,timestamp,text,likes,shares
+SP-001,twitter,@dave_banks,2026-06-29T08:20:00Z,"@NorthwindFin your app is completely down. I can't log in and my payment just failed. This is unacceptable for a bank.",320,88
+SP-002,twitter,@sarah_lee,2026-06-29T08:24:00Z,"Anyone else getting 503 errors on Northwind Financial? Trying to pay my mortgage and nothing works.",210,54
+SP-003,reddit,u/frustrated_saver,2026-06-29T08:31:00Z,"Northwind portal has been throwing errors for 30 minutes. Support line is jammed with a 20 minute wait. Absolutely terrible timing on a payment due date.",145,12
+SP-004,twitter,@mike_ops,2026-06-29T08:35:00Z,"To be fair, @NorthwindFin support just replied to me within 5 minutes and explained they're working on a database issue. Appreciate the transparency.",96,20
+SP-005,twitter,@jenny_r,2026-06-29T08:40:00Z,"Payments failing on Northwind again. Second outage this quarter. Considering switching banks honestly.",275,140
+SP-006,reddit,u/calm_investor,2026-06-29T08:45:00Z,"Outage seems to be recovering. Login worked for me just now after failing earlier. Fingers crossed it stays up.",64,4
+SP-007,facebook,Robert King,2026-06-29T08:47:00Z,"This is the worst. I run a small business and rely on Northwind for payroll. Every minute of downtime costs me money.",188,33
+SP-008,twitter,@techwatcher,2026-06-29T08:50:00Z,"Northwind Financial status page finally acknowledges the incident. Communication could have been faster but at least it's posted now.",41,9
+SP-009,twitter,@happy_customer12,2026-06-29T09:05:00Z,"Back up and running for me. Thanks @NorthwindFin for the quick fix and the honest update. Mistakes happen, handled well.",130,25
+SP-010,reddit,u/data_nerd,2026-06-29T09:10:00Z,"Classic connection pool exhaustion from a runaway query if their status page is accurate. Happens to the best infra teams. Recovery under 30 min is respectable.",58,7
+SP-011,twitter,@angry_client,2026-06-29T08:33:00Z,"@NorthwindFin THREE failed payment attempts and now late fees?? You better waive those. Completely unacceptable.",402,210
+SP-012,facebook,Lisa Monroe,2026-06-29T08:55:00Z,"Was worried when the app went down but customer service was polite and kept me updated. Resolved within the hour.",77,11
+SP-013,twitter,@neutral_ned,2026-06-29T09:00:00Z,"Northwind app was down this morning. Seems fine now. Just noting for anyone who was confused earlier.",22,3
+SP-014,twitter,@cryptofan88,2026-06-29T08:38:00Z,"This is why I don't trust traditional banks. Northwind can't even keep their login page up. Embarrassing.",311,167
+SP-015,reddit,u/mortgage_mike,2026-06-29T08:42:00Z,"Missed my payment window because of this outage. Now I'm stressed about my credit score. Please fix this Northwind.",166,29
+SP-016,facebook,Tom Alvarez,2026-06-29T09:15:00Z,"Everything working again. Honestly the fastest I've seen a bank recover from an outage. Credit where it's due.",89,14
+SP-017,twitter,@finance_pro,2026-06-29T08:58:00Z,"Mixed feelings. The outage was frustrating but the incident communication from @NorthwindFin was clear and frequent. Do better on uptime though.",54,10
+SP-018,twitter,@loyal_user,2026-06-29T09:20:00Z,"Been with Northwind 10 years. One outage won't change that. They owned it and fixed it fast.",143,31
+SP-019,reddit,u/skeptic_sam,2026-06-29T08:52:00Z,"Second incident this quarter is not a good look. They need to invest in their infrastructure seriously.",112,22
+SP-020,twitter,@small_biz_amy,2026-06-29T08:44:00Z,"Payroll run failed during the Northwind outage. My employees are asking where their money is. Not okay.",233,101
+SP-021,facebook,Grace Chen,2026-06-29T09:25:00Z,"No issues on my end now. Thanks for the updates on the status page, made it less stressful.",33,2
+SP-022,twitter,@dev_diane,2026-06-29T09:12:00Z,"As an engineer I get that outages happen. Northwind's postmortem transparency will matter more than this one incident.",67,15
+SP-023,twitter,@fed_up_fran,2026-06-29T08:36:00Z,"Can't access my account, can't pay bills, support is overwhelmed. What am I even paying fees for @NorthwindFin?",289,133
+SP-024,reddit,u/quiet_observer,2026-06-29T09:30:00Z,"Outage lasted about 25 minutes for me. Annoying but resolved. Moving on with my day.",19,1
