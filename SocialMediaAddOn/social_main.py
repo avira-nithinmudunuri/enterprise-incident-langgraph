@@ -5,7 +5,7 @@ Two commands are available:
     - ask: Loads the saved results and answers a grounded question about them.
 
 Usage:
-python social_main.py analyze data/social_posts.csv
+python social_main.py analyze social_post.xlsx --limit 100
 python social_main.py ask "What are customers most upset about?"
 """
 
@@ -82,7 +82,7 @@ def _build_summary_md(distribution: dict, summary: dict) -> str:
     return "\n".join(lines)
 
 
-def run_analyze(path: str) -> None:
+def run_analyze(path: str, limit: int | None = None) -> None:
     from social_graph import build_social_graph
 
     try:
@@ -91,7 +91,16 @@ def run_analyze(path: str) -> None:
         print(f"Error: {exc}")
         sys.exit(1)
 
-    print(f"Loaded {len(posts)} posts. Analyzing sentiment...")
+    total_loaded = len(posts)
+    if limit is not None:
+        if limit <= 0:
+            print("Error: --limit must be greater than 0.")
+            sys.exit(1)
+        posts = posts[:limit]
+        print(f"Loaded {total_loaded} posts. Analyzing first {len(posts)} posts...")
+    else:
+        print(f"Loaded {len(posts)} posts. Analyzing sentiment...")
+
     app = build_social_graph()
     final_state = app.invoke({"posts": posts})
 
@@ -136,13 +145,18 @@ def main() -> None:
 
     p_analyze = sub.add_parser("analyze", help="Analyze a CSV of social posts")
     p_analyze.add_argument("path", help="Path to the social posts CSV")
+    p_analyze.add_argument(
+        "--limit",
+        type=int,
+        help="Analyze only the first N posts. Recommended for large exports.",
+    )
 
     p_ask = sub.add_parser("ask", help="Ask a question about the analyzed posts")
     p_ask.add_argument("question", help="Your question (in quotes)")
 
     args = parser.parse_args()
     if args.command == "analyze":
-        run_analyze(args.path)
+        run_analyze(args.path, args.limit)
     elif args.command == "ask":
         run_ask(args.question)
 

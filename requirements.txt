@@ -10,3 +10,4 @@ mcp
 pydantic
 python-dotenv
 pytest
+openpyxl
